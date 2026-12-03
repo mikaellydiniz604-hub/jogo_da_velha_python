@@ -37,6 +37,22 @@ def verificar_empate(tabuleiro : list):
   
   return False
 
+def realizar_jogada(tabuleiro : list, posicao : int, marcador : str):
+
+    # Verifica se a posição existe
+    if posicao < 1 or posicao > 9:
+        print("Jogada inválida! Escolha uma posição entre 1 e 9.")
+
+    # Verifica se a posição já está ocupada
+    if tabuleiro[posicao - 1] != None:
+        print("Posição já ocupada! Escolha outra.")
+        return False
+
+    # Registra a jogada
+    tabuleiro[posicao - 1] = marcador
+
+    return True
+
 def mostrar_tabuleiro(tabuleiro: list):
     texto = ""
 
